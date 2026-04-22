@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --no-restore -c Release
+
+      - name: Test (Domain + Application)
+        run: |
+          dotnet test tests/GameOptimizer.Domain.Tests --no-build -c Release --collect:"XPlat Code Coverage" --results-directory ./coverage --logger "trx;LogFileName=domain.trx"
+          dotnet test tests/GameOptimizer.Application.Tests --no-build -c Release --collect:"XPlat Code Coverage" --results-directory ./coverage --logger "trx;LogFileName=application.trx"
+
+      - name: Install ReportGenerator
+        run: dotnet tool install --global dotnet-reportgenerator-globaltool
+
+      - name: Aggregate coverage
+        run: reportgenerator -reports:"coverage/**/coverage.cobertura.xml" -targetdir:"coverage/report" -reporttypes:"HtmlSummary;TextSummary;Cobertura"
+
+      - name: Publish coverage summary
+        shell: bash
+        run: cat coverage/report/Summary.txt
+
+      - name: Enforce coverage threshold (Domain+Application >= 80%)
+        shell: pwsh
+        run: |
+          $cobertura = Get-ChildItem -Recurse -Filter coverage.cobertura.xml | Select-Object -First 1
+          [xml]$xml = Get-Content coverage/report/Cobertura.xml
+          $rate = [double]$xml.coverage.'line-rate'
+          $pct = [math]::Round($rate * 100, 2)
+          Write-Host "Line coverage: $pct%"
+          if ($pct -lt 80) {
+            Write-Error "Coverage $pct% abaixo do mínimo de 80%"
+            exit 1
+          }
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: |
+            coverage/
+            **/*.trx

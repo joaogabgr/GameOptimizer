@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+TestResults/
+coverage/
+*.trx
+*.log
+.idea/
+publish/

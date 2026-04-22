@@ -1,0 +1,43 @@
+<UserControl x:Class="GameOptimizer.Presentation.Wpf.Views.RulesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:GameOptimizer.Presentation.Wpf.ViewModels"
+             Loaded="OnLoaded">
+    <DockPanel Margin="4">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+            <Button DockPanel.Dock="Left"
+                    Content="Recarregar regras"
+                    Command="{Binding LoadCommand}"/>
+            <TextBlock VerticalAlignment="Center" Margin="10,0,0,0"
+                       Text="{Binding StatusMessage}"
+                       FontWeight="Bold" Foreground="{StaticResource AccentFg}"/>
+        </DockPanel>
+
+        <DataGrid ItemsSource="{Binding Rules}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Id"        Binding="{Binding Id}"       Width="200"/>
+                <DataGridTextColumn Header="Nome"      Binding="{Binding Name}"     Width="*"/>
+                <DataGridTextColumn Header="Categoria" Binding="{Binding Category}" Width="130"/>
+                <DataGridTextColumn Header="Impacto"   Binding="{Binding Impact}"   Width="100"/>
+                <DataGridTextColumn Header="Risco"     Binding="{Binding Risk}"     Width="90"/>
+                <DataGridTextColumn Header="Reboot"    Binding="{Binding RequiresReboot}" Width="70"/>
+                <DataGridTemplateColumn Header="Ações" Width="180">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="Aplicar"
+                                        Command="{Binding DataContext.ApplyCommand,
+                                                  RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}"/>
+                                <Button Content="Reverter"
+                                        Command="{Binding DataContext.RevertCommand,
+                                                  RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

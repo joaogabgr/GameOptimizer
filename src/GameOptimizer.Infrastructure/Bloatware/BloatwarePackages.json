@@ -1,0 +1,26 @@
+{
+  "packages": [
+    { "id": "bing_news",       "pattern": "Microsoft.BingNews",              "displayName": "Microsoft News",            "category": "media" },
+    { "id": "bing_weather",    "pattern": "Microsoft.BingWeather",           "displayName": "Clima",                     "category": "media" },
+    { "id": "solitaire",       "pattern": "Microsoft.MicrosoftSolitaireCollection", "displayName": "Microsoft Solitaire", "category": "game" },
+    { "id": "people",          "pattern": "Microsoft.People",                "displayName": "People",                    "category": "social" },
+    { "id": "feedback_hub",    "pattern": "Microsoft.WindowsFeedbackHub",    "displayName": "Hub de Feedback",           "category": "telemetry" },
+    { "id": "xbox_overlay",    "pattern": "Microsoft.XboxGamingOverlay",     "displayName": "Xbox Game Bar (overlay)",   "category": "xbox" },
+    { "id": "xbox_app",        "pattern": "Microsoft.XboxApp",               "displayName": "Xbox App",                  "category": "xbox" },
+    { "id": "xbox_tcui",       "pattern": "Microsoft.Xbox.TCUI",             "displayName": "Xbox TCUI",                 "category": "xbox" },
+    { "id": "xbox_identity",   "pattern": "Microsoft.XboxIdentityProvider",  "displayName": "Xbox Identity Provider",    "category": "xbox" },
+    { "id": "xbox_speech",     "pattern": "Microsoft.XboxSpeechToTextOverlay","displayName": "Xbox Speech To Text",      "category": "xbox" },
+    { "id": "zune_video",      "pattern": "Microsoft.ZuneVideo",             "displayName": "Films e TV (Zune)",         "category": "media" },
+    { "id": "zune_music",      "pattern": "Microsoft.ZuneMusic",             "displayName": "Groove Music (Zune)",       "category": "media" },
+    { "id": "your_phone",      "pattern": "Microsoft.YourPhone",             "displayName": "Vínculo ao Celular",        "category": "sync" },
+    { "id": "clipchamp",       "pattern": "Clipchamp.Clipchamp",             "displayName": "Clipchamp (editor vídeo)",  "category": "media" },
+    { "id": "teams_consumer",  "pattern": "MicrosoftTeams",                  "displayName": "Microsoft Teams (consumer)","category": "chat" },
+    { "id": "getstarted",      "pattern": "Microsoft.Getstarted",            "displayName": "Introdução",                "category": "onboarding" },
+    { "id": "getHelp",         "pattern": "Microsoft.GetHelp",               "displayName": "Obter Ajuda",               "category": "onboarding" },
+    { "id": "office_hub",      "pattern": "Microsoft.MicrosoftOfficeHub",    "displayName": "Office Hub",                "category": "office" },
+    { "id": "mixed_reality",   "pattern": "Microsoft.MixedReality.Portal",   "displayName": "Mixed Reality Portal",      "category": "legacy" },
+    { "id": "tiktok",          "pattern": "BytedancePte.Ltd.TikTok",         "displayName": "TikTok",                    "category": "social" },
+    { "id": "spotify",         "pattern": "SpotifyAB.SpotifyMusic",          "displayName": "Spotify (preinstalado)",    "category": "media" },
+    { "id": "disney",          "pattern": "Disney.",                         "displayName": "Disney+",                   "category": "media" }
+  ]
+}

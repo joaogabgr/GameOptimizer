@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>GameOptimizer.Domain</RootNamespace>
+    <AssemblyName>GameOptimizer.Domain</AssemblyName>
+  </PropertyGroup>
+</Project>

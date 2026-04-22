@@ -1,0 +1,58 @@
+{
+  "signatures": [
+    {
+      "type": "Vanguard",
+      "displayName": "Riot Vanguard",
+      "kernelLevel": true,
+      "games": ["Valorant", "League of Legends (em rollout)"],
+      "processes": ["vgc", "vgtray"],
+      "drivers": ["vgk", "vgc"],
+      "notes": "Anticheat kernel mais restritivo. Exige Secure Boot + TPM em Windows 11. Bloqueia timer resolution hacks e DLL injection."
+    },
+    {
+      "type": "EasyAntiCheat",
+      "displayName": "Easy Anti-Cheat (Epic Games)",
+      "kernelLevel": true,
+      "games": ["Fortnite", "Apex Legends", "Rust", "Dead by Daylight"],
+      "processes": ["EasyAntiCheat", "EasyAntiCheat_EOS", "EasyAntiCheat_Setup"],
+      "drivers": ["EasyAntiCheat", "EasyAntiCheat_EOS"],
+      "notes": "Tolera tweaks OS-level. Não tolera DLL injection em processos do jogo."
+    },
+    {
+      "type": "BattlEye",
+      "displayName": "BattlEye",
+      "kernelLevel": true,
+      "games": ["PUBG", "Rainbow Six Siege", "Escape from Tarkov", "DayZ"],
+      "processes": ["BEService", "BEServiceV2", "BEDaisy"],
+      "drivers": ["BEDaisy", "BEProtect"],
+      "notes": "Similar a EAC em tolerância. Monitora DLL loads."
+    },
+    {
+      "type": "Vac",
+      "displayName": "Valve Anti-Cheat",
+      "kernelLevel": false,
+      "games": ["CS2", "Counter-Strike: Global Offensive", "Dota 2", "TF2"],
+      "processes": [],
+      "drivers": [],
+      "notes": "User-mode — só ativa durante partida. Bane por alterações nas libs do jogo."
+    },
+    {
+      "type": "Ricochet",
+      "displayName": "Call of Duty Ricochet",
+      "kernelLevel": true,
+      "games": ["Call of Duty: Warzone", "Modern Warfare II/III"],
+      "processes": [],
+      "drivers": ["RicochetDrv"],
+      "notes": "Driver kernel. Ativa ao abrir qualquer jogo CoD moderno."
+    },
+    {
+      "type": "FaceitAntiCheat",
+      "displayName": "FACEIT Anti-Cheat",
+      "kernelLevel": true,
+      "games": ["CS2 (FACEIT)", "CSGO (FACEIT)"],
+      "processes": ["FACEITService", "faceitclient", "FACEIT"],
+      "drivers": ["FACEIT"],
+      "notes": "Extremamente restritivo. Detecta AtlasOS/ReviOS. Bloqueia VBS/HVCI off em algumas versões."
+    }
+  ]
+}

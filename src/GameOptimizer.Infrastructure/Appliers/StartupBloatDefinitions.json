@@ -1,0 +1,20 @@
+[
+  { "match": "OneDrive",            "label": "OneDrive" },
+  { "match": "com.squirrel.Teams",  "label": "Microsoft Teams (auto-start)" },
+  { "match": "MicrosoftTeams",      "label": "Microsoft Teams (MSIX)" },
+  { "match": "Discord",             "label": "Discord (auto-start)" },
+  { "match": "Spotify",             "label": "Spotify (auto-start)" },
+  { "match": "Skype",               "label": "Skype" },
+  { "match": "SkypeBridge",         "label": "Skype Bridge" },
+  { "match": "iTunesHelper",        "label": "iTunes Helper" },
+  { "match": "CCleaner Monitoring", "label": "CCleaner Monitoring" },
+  { "match": "AdobeAAMUpdater",     "label": "Adobe AAM Updater" },
+  { "match": "Adobe Updater",       "label": "Adobe Updater" },
+  { "match": "AcroTray",            "label": "Acrobat Tray" },
+  { "match": "Acrobat Assistant",   "label": "Acrobat Assistant" },
+  { "match": "EADM",                "label": "EA Desktop auto-start" },
+  { "match": "Epic Games Launcher", "label": "Epic Games Launcher" },
+  { "match": "GoogleChromeAutoLaunch", "label": "Chrome auto-launch" },
+  { "match": "Cortana",             "label": "Cortana helper" },
+  { "match": "Zoom",                "label": "Zoom (auto-start)" }
+]

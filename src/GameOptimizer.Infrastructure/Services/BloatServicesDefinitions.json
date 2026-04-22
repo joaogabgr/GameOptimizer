@@ -1,0 +1,16 @@
+{
+  "services": [
+    { "name": "SysMain", "displayName": "SuperFetch / SysMain", "recommendedStartup": "Disabled", "notes": "Cache preemptivo — inútil em NVMe. Seguro desativar." },
+    { "name": "WSearch", "displayName": "Windows Search", "recommendedStartup": "Disabled", "notes": "Indexador. Seguro desativar em NVMe; busca ad-hoc continua funcionando." },
+    { "name": "DiagTrack", "displayName": "Connected User Experiences and Telemetry", "recommendedStartup": "Disabled", "notes": "Telemetria Microsoft. Seguro desativar." },
+    { "name": "DoSvc", "displayName": "Delivery Optimization", "recommendedStartup": "Disabled", "notes": "P2P de Windows Update. Uso de banda em background." },
+    { "name": "Fax", "displayName": "Fax", "recommendedStartup": "Disabled", "notes": "Depreciado." },
+    { "name": "MapsBroker", "displayName": "Downloaded Maps Manager", "recommendedStartup": "Disabled", "notes": "Só usado pelo app Maps." },
+    { "name": "RetailDemo", "displayName": "Retail Demo", "recommendedStartup": "Disabled", "notes": "Modo demonstração de loja." },
+    { "name": "WpnService", "displayName": "Windows Push Notifications System", "recommendedStartup": "Manual", "notes": "Notificações UWP. Manual não desliga chat, só remove auto-start." },
+    { "name": "bthserv", "displayName": "Bluetooth Support Service", "recommendedStartup": "Manual", "notes": "Manter Manual — desabilitar só se sem Bluetooth.", "requires": "no_bluetooth" },
+    { "name": "XboxGipSvc", "displayName": "Xbox Accessory Management", "recommendedStartup": "Disabled", "notes": "Só usa se tiver controle Xbox conectado.", "requires": "no_xbox_controller" },
+    { "name": "XblAuthManager", "displayName": "Xbox Live Auth Manager", "recommendedStartup": "Disabled", "notes": "Xbox Live. Desativar se não usa Game Pass.", "requires": "no_xbox_live" },
+    { "name": "XblGameSave", "displayName": "Xbox Live Game Save", "recommendedStartup": "Disabled", "notes": "Cloud save de jogos MS.", "requires": "no_xbox_live" }
+  ]
+}

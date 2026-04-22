@@ -1,0 +1,114 @@
+<UserControl x:Class="GameOptimizer.Presentation.Wpf.Views.GamesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Loaded="OnLoaded">
+    <DockPanel Margin="10">
+
+        <!-- Header -->
+        <Border DockPanel.Dock="Top" Background="{StaticResource PanelBg}"
+                Padding="12" Margin="0,0,0,10" CornerRadius="4">
+            <StackPanel>
+                <TextBlock Text="Jogos detectados" FontSize="14" FontWeight="Bold"/>
+                <TextBlock Text="{Binding StatusMessage}" Margin="0,4,0,10" Foreground="#555"/>
+                <Button Content="↻ Detectar novamente" Command="{Binding ScanCommand}" HorizontalAlignment="Left"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Lista scroll -->
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding Items}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="White" BorderBrush="#DDD" BorderThickness="1"
+                                CornerRadius="6" Margin="0,0,0,8" Padding="14">
+                            <StackPanel>
+                                <!-- Cabeçalho jogo -->
+                                <DockPanel Margin="0,0,0,8">
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                        <Button Content="✨ Aplicar tweaks"
+                                                Command="{Binding ApplyCommand}"
+                                                Background="#2E8B57" Foreground="White"
+                                                Padding="12,6" FontWeight="Bold">
+                                            <Button.Style>
+                                                <Style TargetType="Button">
+                                                    <Setter Property="IsEnabled" Value="True"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsReadOnly}" Value="True">
+                                                            <Setter Property="IsEnabled" Value="False"/>
+                                                            <Setter Property="Background" Value="#BDBDBD"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding IsBusy}" Value="True">
+                                                            <Setter Property="IsEnabled" Value="False"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
+                                        <Button Content="↶ Reverter" Command="{Binding RevertCommand}"
+                                                Padding="12,6">
+                                            <Button.Style>
+                                                <Style TargetType="Button">
+                                                    <Setter Property="IsEnabled" Value="True"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsReadOnly}" Value="True">
+                                                            <Setter Property="IsEnabled" Value="False"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding IsBusy}" Value="True">
+                                                            <Setter Property="IsEnabled" Value="False"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
+                                    </StackPanel>
+                                    <StackPanel>
+                                        <TextBlock FontSize="15" FontWeight="Bold" Text="{Binding DisplayName}"/>
+                                        <TextBlock Foreground="#666">
+                                            <Run Text="{Binding Vendor, Mode=OneWay}"/>
+                                            <Run Text="·"/>
+                                            <Run Text="{Binding InstallPath, Mode=OneWay}"/>
+                                        </TextBlock>
+                                        <TextBlock Foreground="#2E8B57" Text="{Binding TweakSummary}" Margin="0,3,0,0"/>
+                                    </StackPanel>
+                                </DockPanel>
+
+                                <!-- Aviso read-only -->
+                                <Border Background="#FFEBEE" Padding="8,5" CornerRadius="3" Margin="0,0,0,6">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsReadOnly}" Value="True">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <TextBlock Foreground="#B71C1C">
+                                        <Run Text="🔒 "/>
+                                        <Run Text="{Binding ReadOnlyReason, Mode=OneWay}"/>
+                                    </TextBlock>
+                                </Border>
+
+                                <!-- Tabela de tweaks -->
+                                <DataGrid ItemsSource="{Binding Tweaks}" MaxHeight="280"
+                                          AutoGenerateColumns="False" CanUserAddRows="False"
+                                          CanUserDeleteRows="False" IsReadOnly="True"
+                                          GridLinesVisibility="Horizontal" HeadersVisibility="Column"
+                                          AlternatingRowBackground="#F7F7F7">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="" Binding="{Binding StatusIcon}" Width="30"/>
+                                        <DataGridTextColumn Header="Config"      Binding="{Binding Key}"        Width="180"/>
+                                        <DataGridTextColumn Header="Atual"       Binding="{Binding Current}"    Width="120"/>
+                                        <DataGridTextColumn Header="Recomendado" Binding="{Binding Recommended}" Width="120"/>
+                                        <DataGridTextColumn Header="Motivo"      Binding="{Binding Rationale}"  Width="*"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

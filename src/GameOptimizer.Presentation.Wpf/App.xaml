@@ -1,0 +1,27 @@
+<Application x:Class="GameOptimizer.Presentation.Wpf.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:svc="clr-namespace:GameOptimizer.Presentation.Wpf.Services"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <ResourceDictionary>
+            <svc:NotBoolConverter x:Key="NotBool"/>
+            <SolidColorBrush x:Key="PanelBg" Color="#FFF7F7F7"/>
+            <SolidColorBrush x:Key="WarnBg" Color="#FFFFF4CE"/>
+            <SolidColorBrush x:Key="AccentFg" Color="#FF0064C8"/>
+            <Style TargetType="Button">
+                <Setter Property="Padding" Value="10,4"/>
+                <Setter Property="Margin" Value="2"/>
+            </Style>
+            <Style TargetType="DataGrid">
+                <Setter Property="AutoGenerateColumns" Value="False"/>
+                <Setter Property="CanUserAddRows" Value="False"/>
+                <Setter Property="CanUserDeleteRows" Value="False"/>
+                <Setter Property="IsReadOnly" Value="True"/>
+                <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+                <Setter Property="HeadersVisibility" Value="Column"/>
+                <Setter Property="AlternatingRowBackground" Value="#FFF7F7F7"/>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
